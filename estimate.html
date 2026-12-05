@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a Free Estimate | Timberfield Land Co.</title>
+  <meta name="description" content="Request a free, no-obligation estimate for land clearing, forestry mulching, trails and property restoration in Southeastern Wisconsin.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --tf-bg: #F4F1E8;
+      --tf-bg-alt: #EDE8D8;
+      --tf-ink: #252624;
+      --tf-ink-soft: #4a4b48;
+      --tf-forest: #17251D;
+      --tf-forest-deep: #0f1a13;
+      --tf-olive: #6E7653;
+      --tf-brown: #705B45;
+      --tf-sage: #B9C79A;
+      --tf-sage-muted: #9CA98A;
+      --tf-sage-dim: #8fa06f;
+      --tf-line: rgba(37,38,36,.14);
+      --tf-error: #9b2c1f;
+      --tf-error-bg: #fbeee9;
+      --tf-success-bg: #eef1e3;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--tf-bg); color: var(--tf-ink); font: 400 16px/1.6 Inter, sans-serif; }
+    a { color: var(--tf-brown); text-decoration: none; }
+    a:hover { color: var(--tf-forest); }
+    .tf-eyebrow { font: 600 12px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--tf-olive); }
+    .tf-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--tf-forest); color: var(--tf-bg); padding: 15px 28px; border-radius: 2px; font: 600 14px/1 Inter, sans-serif; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--tf-forest); cursor: pointer; }
+    .tf-btn-primary:hover { background: var(--tf-forest-deep); color: var(--tf-bg); }
+    .tf-btn-primary:disabled { opacity: .65; cursor: progress; }
+    .tf-btn-primary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--tf-olive); outline-offset: 2px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* Header (mirrors the home page) */
+    .tf-header { position: sticky; top: 0; z-index: 50; background: var(--tf-bg); border-bottom: 1px solid rgba(37,38,36,.1); display: flex; align-items: center; justify-content: space-between; padding: 14px 40px; }
+    .tf-brand { display: flex; align-items: center; gap: 10px; }
+    .tf-brand img { height: 46px; width: auto; object-fit: contain; }
+    .tf-brand-text { display: flex; flex-direction: column; gap: 4px; font: 600 18px/1 Fraunces, serif; letter-spacing: .04em; color: var(--tf-forest); text-transform: uppercase; }
+    .tf-brand-text small { font: 500 10px/1 Inter, sans-serif; letter-spacing: .15em; color: var(--tf-brown); }
+    .tf-nav { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+    .tf-nav a { font: 500 14px Inter, sans-serif; color: var(--tf-ink); }
+    .tf-nav a:hover { color: var(--tf-forest); }
+    .tf-back { display: none; font: 500 14px Inter, sans-serif; color: var(--tf-ink); }
+
+    /* Intro */
+    .tf-intro { padding: 72px 40px 40px; text-align: center; }
+    .tf-intro h1 { font: 500 clamp(34px, 5vw, 52px)/1.1 Fraunces, serif; color: var(--tf-forest); margin: 14px auto 16px; max-width: 760px; }
+    .tf-intro p { font: 400 17px/1.6 Inter, sans-serif; color: var(--tf-ink-soft); margin: 0 auto; max-width: 620px; }
+
+    /* Layout */
+    .tf-main { max-width: 1180px; margin: 0 auto; padding: 0 40px 96px; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+    .tf-card { background: #fff; border: 1px solid rgba(37,38,36,.1); border-radius: 4px; padding: 40px; }
+    .tf-aside { background: var(--tf-forest); color: var(--tf-bg); border-radius: 4px; padding: 36px; position: sticky; top: 100px; }
+    .tf-aside h2 { font: 500 24px/1.2 Fraunces, serif; margin: 12px 0 22px; color: var(--tf-bg); }
+    .tf-aside .tf-eyebrow { color: var(--tf-sage); }
+    .tf-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; counter-reset: step; }
+    .tf-steps li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; gap: 14px; }
+    .tf-steps li::before { content: counter(step); width: 34px; height: 34px; border: 1px solid var(--tf-sage-dim); border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 500 15px/1 Fraunces, serif; color: var(--tf-sage); }
+    .tf-steps strong { display: block; font: 500 17px/1.3 Fraunces, serif; color: var(--tf-bg); margin-bottom: 4px; }
+    .tf-steps span { font: 400 14px/1.55 Inter, sans-serif; color: #D9D6C9; }
+    .tf-aside-contact { margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(185,199,122,.25); font: 400 14px/1.6 Inter, sans-serif; color: var(--tf-sage-muted); }
+    .tf-aside-contact a { color: var(--tf-sage); border-bottom: 1px solid rgba(185,199,122,.4); }
+    .tf-aside-contact a:hover { color: var(--tf-bg); }
+
+    /* Form */
+    .tf-form-head { margin-bottom: 28px; }
+    .tf-form-head h2 { font: 500 28px/1.2 Fraunces, serif; color: var(--tf-forest); margin: 12px 0 6px; }
+    .tf-form-head p { margin: 0; font-size: 14px; color: var(--tf-ink-soft); }
+    .tf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 22px; }
+    .tf-field { display: flex; flex-direction: column; gap: 7px; }
+    .tf-field.full { grid-column: 1 / -1; }
+    .tf-field label { font: 600 12px/1.3 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--tf-forest); }
+    .tf-field label .opt { font-weight: 400; letter-spacing: 0; text-transform: none; color: #7a7b77; margin-left: 4px; }
+    .tf-field label .req { color: var(--tf-brown); margin-left: 2px; }
+    .tf-field input, .tf-field select, .tf-field textarea {
+      width: 100%; font: 400 16px/1.4 Inter, sans-serif; color: var(--tf-ink); background: var(--tf-bg);
+      border: 1px solid var(--tf-line); border-radius: 2px; padding: 13px 14px; appearance: none; -webkit-appearance: none;
+    }
+    .tf-field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317251D' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+    .tf-field textarea { min-height: 160px; resize: vertical; line-height: 1.55; }
+    .tf-field input:focus, .tf-field select:focus, .tf-field textarea:focus { border-color: var(--tf-forest); background: #fff; outline: none; box-shadow: 0 0 0 3px rgba(110,118,83,.18); }
+    .tf-field [aria-invalid="true"] { border-color: var(--tf-error); background: #fff; }
+    .tf-field-error { font: 500 13px/1.4 Inter, sans-serif; color: var(--tf-error); min-height: 0; }
+    .tf-field-error:empty { display: none; }
+    .tf-hint { display: flex; justify-content: space-between; gap: 12px; font: 400 12px/1.4 Inter, sans-serif; color: #7a7b77; }
+    .tf-hp { position: absolute !important; left: -10000px !important; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+    .tf-turnstile { margin-top: 26px; min-height: 65px; }
+    .tf-submit-row { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; }
+    .tf-submit-row small { font: 400 13px/1.5 Inter, sans-serif; color: #6b6c68; max-width: 340px; }
+    .tf-spinner { width: 14px; height: 14px; border: 2px solid rgba(244,241,232,.35); border-top-color: var(--tf-bg); border-radius: 50%; animation: tfspin .8s linear infinite; display: none; }
+    .is-sending .tf-spinner { display: inline-block; }
+    @keyframes tfspin { to { transform: rotate(360deg); } }
+
+    .tf-alert { display: none; margin-bottom: 24px; padding: 14px 16px; border-radius: 2px; font: 400 14px/1.55 Inter, sans-serif; }
+    .tf-alert.show { display: block; }
+    .tf-alert.error { background: var(--tf-error-bg); border: 1px solid rgba(155,44,31,.25); color: #6e1f15; }
+    .tf-alert.error a { color: #6e1f15; text-decoration: underline; }
+
+    .tf-success { display: none; text-align: center; padding: 30px 10px; }
+    .tf-success.show { display: block; }
+    .tf-success-icon { width: 56px; height: 56px; margin: 0 auto 18px; border-radius: 50%; background: var(--tf-success-bg); display: flex; align-items: center; justify-content: center; }
+    .tf-success h2 { font: 500 30px/1.2 Fraunces, serif; color: var(--tf-forest); margin: 0 0 12px; }
+    .tf-success p { font: 400 16px/1.6 Inter, sans-serif; color: var(--tf-ink-soft); max-width: 460px; margin: 0 auto 26px; }
+
+    /* Footer (mirrors the home page) */
+    .tf-footer { background: var(--tf-forest-deep); color: var(--tf-sage); padding: 64px 40px 32px; }
+    .tf-footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+    .tf-footer-brand { font: 500 20px Fraunces, serif; color: var(--tf-bg); margin-bottom: 10px; }
+    .tf-footer-brand span { display: block; font: 500 10px Inter, sans-serif; letter-spacing: .15em; color: var(--tf-sage-dim); text-transform: uppercase; }
+    .tf-footer p { font: 400 14px/1.6 Inter, sans-serif; color: var(--tf-sage-muted); max-width: 280px; margin: 14px 0 0; }
+    .tf-footer h3 { font: 600 12px Inter, sans-serif; letter-spacing: .08em; color: var(--tf-bg); text-transform: uppercase; margin: 0 0 14px; }
+    .tf-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font: 400 14px Inter, sans-serif; }
+    .tf-footer a { color: var(--tf-sage); }
+    .tf-footer a:hover { color: var(--tf-bg); }
+    .tf-footer-legal { max-width: 1280px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(185,199,122,.2); font: 400 12px Inter, sans-serif; color: #7c8a6b; }
+
+    @media (max-width: 960px) {
+      .tf-main { grid-template-columns: 1fr; }
+      .tf-aside { position: static; }
+    }
+    @media (max-width: 860px) {
+      .tf-header { padding: 12px 20px; }
+      .tf-brand img { height: 38px; }
+      .tf-nav { display: none; }
+      .tf-back { display: inline-block; }
+      .tf-intro { padding: 48px 20px 28px; }
+      .tf-main { padding: 0 16px 64px; gap: 24px; }
+      .tf-card { padding: 26px 20px; }
+      .tf-aside { padding: 28px 22px; }
+      .tf-grid { grid-template-columns: 1fr; }
+      .tf-footer { padding: 48px 20px 28px; }
+      .tf-footer-grid { grid-template-columns: 1fr; gap: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .tf-spinner { animation: none; } }
+  </style>
+</head>
+<body>
+  <header class="tf-header">
+    <a class="tf-brand" href="/" aria-label="Timberfield Land Co. home">
+      <img src="/assets/timberfield-logo.jpg" alt="" width="71" height="46">
+      <span class="tf-brand-text">Timberfield <small>Land Company</small></span>
+    </a>
+    <nav class="tf-nav" aria-label="Main">
+      <a href="/#services">Services</a>
+      <a href="/#work">Our Work</a>
+      <a href="/#doug">About</a>
+      <a href="/#service-area">Service Area</a>
+      <a href="/#faqs">FAQs</a>
+    </nav>
+    <a class="tf-back" href="/">&larr; Back to home</a>
+  </header>
+
+  <main>
+    <section class="tf-intro">
+      <div class="tf-eyebrow">Free Estimates</div>
+      <h1>Tell Us About Your Land.</h1>
+      <p>Tell us what you're working with, what you want to accomplish and where the property is located. No obligation. No pressure. Just a conversation about your land.</p>
+    </section>
+
+    <div class="tf-main">
+      <section class="tf-card" aria-labelledby="form-title">
+        <div id="tf-form-wrap">
+          <div class="tf-form-head">
+            <div class="tf-eyebrow">Request an Estimate</div>
+            <h2 id="form-title">Project details</h2>
+            <p>Fields marked <span aria-hidden="true" style="color:var(--tf-brown)">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+          </div>
+
+          <div class="tf-alert error" id="tf-alert" role="alert" tabindex="-1"></div>
+
+          <form id="tf-contact-form" novalidate data-fallback-email="doug.ruggles@timberfieldland.com">
+            <div class="tf-grid">
+              <div class="tf-field">
+                <label for="f-name">Name<span class="req" aria-hidden="true">*</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="e-name">
+                <div class="tf-field-error" id="e-name"></div>
+              </div>
+              <div class="tf-field">
+                <label for="f-email">Email<span class="req" aria-hidden="true">*</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="e-email">
+                <div class="tf-field-error" id="e-email"></div>
+              </div>
+              <div class="tf-field">
+                <label for="f-phone">Phone <span class="opt">(optional)</span></label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" aria-describedby="e-phone">
+                <div class="tf-field-error" id="e-phone"></div>
+              </div>
+              <div class="tf-field">
+                <label for="f-location">Property location <span class="opt">(optional)</span></label>
+                <input id="f-location" name="location" type="text" maxlength="150" placeholder="Town or county" aria-describedby="e-location">
+                <div class="tf-field-error" id="e-location"></div>
+              </div>
+              <div class="tf-field full">
+                <label for="f-service">Service <span class="opt">(optional)</span></label>
+                <select id="f-service" name="service" aria-describedby="e-service">
+                  <option value="">Choose a service…</option>
+                  <option>Land Clearing</option>
+                  <option>Forestry Mulching</option>
+                  <option>Trails &amp; Hunting</option>
+                  <option>Property Restoration</option>
+                  <option>Land Management</option>
+                  <option>Not sure yet</option>
+                </select>
+                <div class="tf-field-error" id="e-service"></div>
+              </div>
+              <div class="tf-field full">
+                <label for="f-message">About your project<span class="req" aria-hidden="true">*</span></label>
+                <textarea id="f-message" name="message" maxlength="5000" required aria-describedby="e-message h-message" placeholder="Roughly how much land, what you'd like done, and anything we should know about access."></textarea>
+                <div class="tf-hint" id="h-message"><span>A rough idea is fine.</span><span id="tf-count" aria-live="polite">0 / 5000</span></div>
+                <div class="tf-field-error" id="e-message"></div>
+              </div>
+            </div>
+
+            <!-- Honeypot: hidden from people, often filled in by bots. -->
+            <div class="tf-hp" aria-hidden="true">
+              <label for="f-website">Website</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="tf-turnstile" id="tf-turnstile"></div>
+            <div class="tf-field-error" id="e-turnstile"></div>
+
+            <div class="tf-submit-row">
+              <button type="submit" class="tf-btn-primary" id="tf-submit">
+                <span class="tf-spinner" aria-hidden="true"></span>
+                <span id="tf-submit-label">Send Request</span>
+              </button>
+              <small>We'll only use your details to respond to this request.</small>
+            </div>
+          </form>
+        </div>
+
+        <div class="tf-success" id="tf-success" role="status" tabindex="-1">
+          <div class="tf-success-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17251D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h2>Request Sent.</h2>
+          <p id="tf-success-msg">Thanks — your request has been sent. We'll be in touch soon.</p>
+          <a class="tf-btn-primary" href="/">Back to Home</a>
+        </div>
+      </section>
+
+      <aside class="tf-aside" aria-labelledby="next-title">
+        <div class="tf-eyebrow">What Happens Next</div>
+        <h2 id="next-title">A simple, no-pressure process.</h2>
+        <ol class="tf-steps">
+          <li><div><strong>Tell us about your land</strong><span>Share what you're working with and what you'd like to accomplish.</span></div></li>
+          <li><div><strong>We reach out</strong><span>We'll get in touch to talk through your goals and the property.</span></div></li>
+          <li><div><strong>Your free estimate</strong><span>An honest estimate, with no obligation.</span></div></li>
+        </ol>
+        <div class="tf-aside-contact">
+          Prefer email? Write to <a href="mailto:doug.ruggles@timberfieldland.com">doug.ruggles@timberfieldland.com</a><br>
+          Serving Southeastern Wisconsin.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="tf-footer">
+    <div class="tf-footer-grid">
+      <div>
+        <div class="tf-footer-brand">Timberfield <span>Land Company</span></div>
+        <p>Faithful work. Honest results. Land clearing and forestry mulching for landowners across Southeastern Wisconsin.</p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a href="/#services">Land Clearing</a></li>
+          <li><a href="/#services">Forestry Mulching</a></li>
+          <li><a href="/#services">Trails &amp; Hunting</a></li>
+          <li><a href="/#services">Property Restoration</a></li>
+          <li><a href="/#services">Land Management</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/#work">Our Work</a></li>
+          <li><a href="/#doug">About</a></li>
+          <li><a href="/#service-area">Service Area</a></li>
+          <li><a href="/#faqs">FAQs</a></li>
+          <li><a href="/estimate">Get an Estimate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:doug.ruggles@timberfieldland.com">doug.ruggles@timberfieldland.com</a></li>
+          <li>Southeastern Wisconsin</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tf-footer-legal">&copy; 2026 Timberfield Land Co. All rights reserved.</div>
+  </footer>
+
+  <script src="/assets/contact-form.js" defer></script>
+</body>
+</html>

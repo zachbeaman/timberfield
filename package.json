@@ -1,0 +1,14 @@
+{
+  "name": "timberfield-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Timberfield Land Co. website with a secure contact form (Vercel Functions + Resend + Cloudflare Turnstile).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "test": "node --test tests/*.test.js"
+  }
+}
