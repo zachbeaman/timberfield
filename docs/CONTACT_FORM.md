@@ -10,7 +10,8 @@ A secure contact form for static sites on Vercel. Submissions go to a Vercel Fun
 |---|---|
 | `estimate.html` | The "Get a Free Estimate" page with the form, styled to match the home page. Served at `/estimate`. |
 | `assets/contact-form.js` | Front-end script: field checks, Turnstile widget, sends the form, shows success and error messages. Holds no keys. |
-| `assets/timberfield-logo.jpg` | Logo, taken from the home page. |
+| `assets/timberfield-logo.png`, `assets/timberfield-logo-light.png` | Logo (transparent, and a light version for dark backgrounds). |
+| `assets/favicon.png`, `assets/apple-touch-icon.png` | Browser tab and phone home-screen icons. |
 | `api/contact.js` | `POST /api/contact`: the Vercel Function that handles submissions. |
 | `api/form-config.js` | `GET /api/form-config`: returns only the public Turnstile site key. |
 | `api/_lib/contact/` | The reusable core. The `_` prefix stops Vercel from turning these files into endpoints. |

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Get a Free Estimate | Timberfield Land Co.</title>
   <meta name="description" content="Request a free, no-obligation estimate for land clearing, forestry mulching, trails, property restoration and light excavation in Wisconsin.">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -39,11 +41,9 @@
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
     /* Header (mirrors the home page) */
-    .tf-header { position: sticky; top: 0; z-index: 50; background: var(--tf-bg); border-bottom: 1px solid rgba(37,38,36,.1); display: flex; align-items: center; justify-content: space-between; padding: 14px 40px; }
-    .tf-brand { display: flex; align-items: center; gap: 10px; }
-    .tf-brand img { height: 46px; width: auto; object-fit: contain; }
-    .tf-brand-text { display: flex; flex-direction: column; gap: 4px; font: 600 18px/1 Fraunces, serif; letter-spacing: .04em; color: var(--tf-forest); text-transform: uppercase; }
-    .tf-brand-text small { font: 500 10px/1 Inter, sans-serif; letter-spacing: .15em; color: var(--tf-brown); }
+    .tf-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid rgba(37,38,36,.1); display: flex; align-items: center; justify-content: space-between; padding: 14px 40px; }
+    .tf-brand { display: flex; align-items: center; }
+    .tf-brand img { height: 62px; width: auto; display: block; }
     .tf-nav { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
     .tf-nav a { font: 500 14px Inter, sans-serif; color: var(--tf-ink); }
     .tf-nav a:hover { color: var(--tf-forest); }
@@ -114,8 +114,7 @@
     /* Footer (mirrors the home page) */
     .tf-footer { background: var(--tf-forest-deep); color: var(--tf-sage); padding: 64px 40px 32px; }
     .tf-footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
-    .tf-footer-brand { font: 500 20px Fraunces, serif; color: var(--tf-bg); margin-bottom: 10px; }
-    .tf-footer-brand span { display: block; font: 500 10px Inter, sans-serif; letter-spacing: .15em; color: var(--tf-sage-dim); text-transform: uppercase; }
+    .tf-footer-brand { display: block; height: 84px; width: auto; margin-bottom: 6px; }
     .tf-footer p { font: 400 14px/1.6 Inter, sans-serif; color: var(--tf-sage-muted); max-width: 280px; margin: 14px 0 0; }
     .tf-footer h3 { font: 600 12px Inter, sans-serif; letter-spacing: .08em; color: var(--tf-bg); text-transform: uppercase; margin: 0 0 14px; }
     .tf-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font: 400 14px Inter, sans-serif; }
@@ -129,7 +128,7 @@
     }
     @media (max-width: 860px) {
       .tf-header { padding: 12px 20px; }
-      .tf-brand img { height: 38px; }
+      .tf-brand img { height: 48px; }
       .tf-nav { display: none; }
       .tf-back { display: inline-block; }
       .tf-intro { padding: 48px 20px 28px; }
@@ -146,8 +145,7 @@
 <body>
   <header class="tf-header">
     <a class="tf-brand" href="/" aria-label="Timberfield Land Co. home">
-      <img src="/assets/timberfield-logo.jpg" alt="" width="71" height="46">
-      <span class="tf-brand-text">Timberfield <small>Land Company</small></span>
+      <img src="/assets/timberfield-logo.png" alt="Timberfield Land Co." width="114" height="62">
     </a>
     <nav class="tf-nav" aria-label="Main">
       <a href="/#services">Services</a>
@@ -268,7 +266,7 @@
   <footer class="tf-footer">
     <div class="tf-footer-grid">
       <div>
-        <div class="tf-footer-brand">Timberfield <span>Land Company</span></div>
+        <img class="tf-footer-brand" src="/assets/timberfield-logo-light.png" alt="Timberfield Land Co." width="154" height="84">
         <p>Faithful work. Honest results. Land clearing and forestry mulching for landowners across Wisconsin.</p>
       </div>
       <div>
