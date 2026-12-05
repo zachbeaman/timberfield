@@ -1,0 +1,5 @@
+# Not needed on the live site, so don't upload them as public files.
+docs/
+tests/
+README.md
+.env.example
