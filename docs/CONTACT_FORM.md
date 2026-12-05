@@ -75,7 +75,7 @@ Set these in **Vercel → Project → Settings → Environment Variables**. Use 
 | `SITE_NAME` | yes | no | `Timberfield Land Co.` | same |
 | `ALLOWED_ORIGINS` | yes (prod) | no | `https://timberfieldland.com,https://www.timberfieldland.com` | same (preview URLs are added automatically) |
 | `RESEND_API_KEY` | yes | **yes** | sending-only key | same, or a separate key |
-| `CONTACT_TO_EMAIL` | yes | no | `doug.ruggles@timberfieldland.com` (comma-separate for several) | your own address for testing |
+| `CONTACT_TO_EMAIL` | yes | no | `doug@timberfieldland.com` (comma-separate for several) | your own address for testing |
 | `CONTACT_FROM_EMAIL` | yes | no | `forms@send.timberfieldland.com` | same |
 | `CONTACT_FROM_NAME` | no | no | `Timberfield Website` | same |
 | `CONTACT_CONFIRMATION_ENABLED` | no | no | `true` or `false` (default `false`) | same |
@@ -110,7 +110,7 @@ Set these in **Vercel → Project → Settings → Environment Variables**. Use 
 2. Resend shows several DNS records: a DKIM TXT record, an SPF TXT record and an MX record for bounces. In **GoDaddy → My Products → DNS** for `timberfieldland.com`, add each one exactly as shown.
    - GoDaddy adds the domain to the **Name/Host** field for you. Enter only the part before `timberfieldland.com`. For example, `resend._domainkey.send`, not the full name.
    - Do **not** change the existing Google MX records or the root SPF record.
-3. If the domain has no DMARC record yet, add a TXT record at `_dmarc` with `v=DMARC1; p=none; rua=mailto:doug.ruggles@timberfieldland.com`. You can tighten it later.
+3. If the domain has no DMARC record yet, add a TXT record at `_dmarc` with `v=DMARC1; p=none; rua=mailto:doug@timberfieldland.com`. You can tighten it later.
 4. Click **Verify** in Resend. DNS can take from a few minutes to a few hours.
 5. Under **API Keys**, create a key with **Sending access** only, restricted to `send.timberfieldland.com`. Copy it into `RESEND_API_KEY`. It is shown only once.
 
